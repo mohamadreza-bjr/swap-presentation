@@ -43,7 +43,9 @@
         body {
             background-color: var(--bg-dark);
             color: #e2e8f0;
-            font-family: 'Vazirmatn', sans-serif;
+            font-family: "Vazirmatn", "Noto Sans Arabic", system-ui, sans-serif;
+            letter-spacing: 0 !important;
+            word-spacing: 0.04em;
             overflow: hidden;
             background-image: 
                 radial-gradient(circle at 15% 50%, rgba(0, 229, 255, 0.06), transparent 28%),
@@ -147,6 +149,17 @@
         .mem-page {
             transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
+
+        /* Enforce clean Persian/RTL typography globally */
+        [dir="rtl"],
+        [dir="rtl"] *:not(.font-mono):not(.terminal-font):not([dir="ltr"]) {
+            font-family: "Vazirmatn", "Noto Sans Arabic", system-ui, sans-serif;
+            letter-spacing: 0 !important;
+            word-spacing: 0.04em;
+        }
+        .unicode-bidi-isolate {
+            unicode-bidi: isolate;
+        }
     </style>
 </head>
 <body class="h-screen w-screen relative select-none">
@@ -185,21 +198,22 @@
                     <span class="bg-gradient-to-l from-cyanGlow via-white to-amberGlow bg-clip-text text-transparent">
                         Linux Swap Mechanism
                     </span>
-                <div class="pt-8 text-slate-400 text-sm sm:text-base border-t border-white/10 max-w-2xl mx-auto">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-right">
-                        <div class="glass rounded-xl px-4 py-3 border border-white/10 flex items-center justify-between gap-3">
-                            <span class="text-xs text-slate-400">ارائه‌دهندگان</span>
-                            <strong class="text-white font-semibold">محمدرضا باغجری و علی بصیریان</strong>
+                </h1>
+                <div class="pt-8 text-slate-300 text-sm sm:text-base border-t border-white/10 max-w-2xl mx-auto">
+                    <div class="flex flex-col sm:flex-row items-stretch justify-center gap-3 mb-5 text-right" dir="rtl">
+                        <div class="glass flex-1 min-w-[260px] rounded-xl px-5 py-3.5 border border-white/15 flex items-center justify-between gap-4">
+                            <span class="text-xs font-medium text-slate-300 whitespace-nowrap">ارائه‌دهندگان:</span>
+                            <strong class="text-sm sm:text-base text-white font-semibold whitespace-nowrap">محمدرضا باغجری و علی بصیریان</strong>
                         </div>
-                        <div class="glass rounded-xl px-4 py-3 border border-white/10 flex items-center justify-between gap-3">
-                            <span class="text-xs text-slate-400">استاد</span>
-                            <strong class="text-cyanGlow font-semibold">محمد سلطانیان</strong>
+                        <div class="glass flex-1 min-w-[260px] rounded-xl px-5 py-3.5 border border-white/15 flex items-center justify-between gap-4">
+                            <span class="text-xs font-medium text-slate-300 whitespace-nowrap">استاد:</span>
+                            <strong class="text-sm sm:text-base text-cyanGlow font-semibold whitespace-nowrap">محمد سلطانیان</strong>
                         </div>
                     </div>
-                    <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-slate-400">
-                        <span>درس: <strong class="text-cyanGlow">اصول سیستم‌عامل</strong></span>
-                        <span class="text-white/20">|</span>
-                        <span>مدت: <strong class="text-amberGlow">۲۵ تا ۳۵ دقیقه</strong></span>
+                    <div dir="rtl" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-300">
+                        <span class="whitespace-nowrap">درس: <strong class="text-cyanGlow font-semibold unicode-bidi-isolate">اصول سیستم‌عامل</strong></span>
+                        <span class="text-white/25 select-none">|</span>
+                        <span class="whitespace-nowrap">مدت: <strong class="text-amberGlow font-semibold unicode-bidi-isolate">۲۵ تا ۳۵ دقیقه</strong></span>
                     </div>
                 </div>
             </div>
